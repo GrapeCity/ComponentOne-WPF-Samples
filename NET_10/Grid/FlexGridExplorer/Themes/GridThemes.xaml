@@ -196,8 +196,8 @@
         <Setter Property="TopLeftHeaderGridLinesVisibility" Value="All"/>
         <Setter Property="BottomLeftHeaderGridLinesVisibility" Value="All"/>
         <Setter Property="Background" Value="White" />
-        <Setter Property="RowBackground" Value="#c0eaeff4"/>
-        <Setter Property="AlternatingRowBackground" Value="#00ffffff"/>
+        <Setter Property="RowBackground" Value="#00ffffff"/>
+        <Setter Property="AlternatingRowBackground" Value="#c0eaeff4"/>
         <Setter Property="ColumnHeaderGridLinesBrush" Value="#e0c8c8c8"/>
         <Setter Property="ColumnFooterGridLinesBrush" Value="#e0c8c8c8"/>
         <Setter Property="RowHeaderGridLinesBrush" Value="#e0c8c8c8"/>

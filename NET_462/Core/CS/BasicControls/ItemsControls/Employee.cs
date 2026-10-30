@@ -36,5 +36,10 @@ namespace BasicControls
         {
             return this.MemberwiseClone() as Employee;
         }
+
+        public override int GetHashCode()
+        {
+            return base.GetHashCode();
+        }
     }
 }

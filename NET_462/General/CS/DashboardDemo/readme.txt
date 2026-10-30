@@ -2,7 +2,7 @@ Dashboard Demo
 ---------------------------
 A multiple screen dashboard app that display data.
 
-Dashboard view uses the C1FlexGrid, C1FlexChart, C1LinerGague controls to show data.
+Dashboard view uses the C1FlexGrid, C1FlexChart, C1LinearGauge controls to show data.
 
 Analysis view uses the C1FlexChart, C1Olap, C1Map controls to show data.
 

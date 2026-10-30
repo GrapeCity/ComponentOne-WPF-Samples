@@ -14,7 +14,7 @@ using C1.WPF.Maps;
 
 namespace MapsSamples
 {
-    public partial class Marks : UserControl
+    public partial class Marks : UserControl, IDisposable
     {
         C1VectorLayer vl;
         Random rnd = new Random();
@@ -108,6 +108,29 @@ namespace MapsSamples
             if (pm != null)
                 pm.ReleaseMouseCapture();
             current = null;
+        }
+
+        private bool IsDisposed { get; set; }
+
+        /// <inheritdoc/>
+        protected virtual void Dispose(bool disposing)
+        {
+            if (!IsDisposed)
+            {
+                if (disposing)
+                {
+                    vl?.Dispose();
+                    current?.Dispose();
+                }
+                IsDisposed = true;
+            }
+        }
+
+        /// <inheritdoc/>
+        public void Dispose()
+        {
+            Dispose(disposing: true);
+            GC.SuppressFinalize(this);
         }
     }
 }

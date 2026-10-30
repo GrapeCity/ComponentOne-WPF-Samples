@@ -50,7 +50,7 @@ namespace FinancialChartExplorer
             analyticsGroup.Samples.Add(new Sample(AppResources.EventAnnotations,
              new EventAnnotations()));
             analyticsGroup.Samples.Add(new Sample(AppResources.FibonacciTool,
-              new FibonacciTool()));
+              new FibonacciTools()));
             Groups.Add(analyticsGroup);
         }
 

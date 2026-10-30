@@ -44,7 +44,7 @@
                                 <c1:C1ComboBox SelectedItem="{Binding ElementName=flexGrid,Path=TreeLinesMode}" ItemsSource="{Binding DataContext.TreeLinesModes}" Margin="4 0" MinWidth="80"/>
                             </StackPanel>
                             <c1:FlexGrid x:Name="flexGrid" Grid.Row="2" Margin="10" FrozenColumns="1" ShowOutlineBar="True"
-                                     ShowMarquee="True" HeadersVisibility="All" SelectionMode="CellRange"  AllowGrouping="True" >
+                                     ShowMarquee="True" HeadersVisibility="All" SelectionMode="CellRange" AllowGrouping="True" FilterMode="Value" ShowConditionalFilterMenu="True">
                                 <c1:FlexGrid.ColumnFooterRows>
                                     <c1:GridSummaryRow OptionsMenuVisibility="MouseOver" Height="Auto"/>
                                 </c1:FlexGrid.ColumnFooterRows>

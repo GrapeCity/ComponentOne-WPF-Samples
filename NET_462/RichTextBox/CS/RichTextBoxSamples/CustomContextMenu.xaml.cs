@@ -24,7 +24,7 @@ using System.Runtime.InteropServices;
 using RichTextBoxSamples;
 using System.Security;
 using System.Windows.Interop;
-using docs = C1.WPF.RichTextBox.Documents;
+using Docs = C1.WPF.RichTextBox.Documents;
 
 namespace RichTextBoxSamples
 {
@@ -431,7 +431,7 @@ namespace RichTextBoxSamples
             {
                 var range = rtb.Selection;
                 // check if selection is already a list
-                var isChecked = range.EditRanges.All(r => docs.TextMarkerStyle.Disc.Equals(GetMarkerStyle(r)));
+                var isChecked = range.EditRanges.All(r => Docs.TextMarkerStyle.Disc.Equals(GetMarkerStyle(r)));
                 range.TrimRuns();
                 rtb.Selection = range;
                 foreach (var r in range.EditRanges)
@@ -444,7 +444,7 @@ namespace RichTextBoxSamples
                     else
                     {
                         // make bullet list
-                        range.MakeList(docs.TextMarkerStyle.Disc);
+                        range.MakeList(Docs.TextMarkerStyle.Disc);
                     }
                 }
             }
@@ -456,7 +456,7 @@ namespace RichTextBoxSamples
             {
                 var range = rtb.Selection;
                 // check if selection is already a list
-                var isChecked = range.EditRanges.All(r => docs.TextMarkerStyle.Decimal.Equals(GetMarkerStyle(r)));
+                var isChecked = range.EditRanges.All(r => Docs.TextMarkerStyle.Decimal.Equals(GetMarkerStyle(r)));
                 range.TrimRuns();
                 rtb.Selection = range;
                 foreach (var r in range.EditRanges)
@@ -469,7 +469,7 @@ namespace RichTextBoxSamples
                     else
                     {
                         // make number list
-                        range.MakeList(docs.TextMarkerStyle.Decimal);
+                        range.MakeList(Docs.TextMarkerStyle.Decimal);
                     }
                 }
             }
@@ -480,10 +480,10 @@ namespace RichTextBoxSamples
         /// </summary>
         /// <param name="range"></param>
         /// <returns></returns>
-        docs.TextMarkerStyle? GetMarkerStyle(C1TextRange range)
+        Docs.TextMarkerStyle? GetMarkerStyle(C1TextRange range)
         {
             var lists = range.Lists.ToList();
-            docs.TextMarkerStyle? marker = lists.Any() ? new docs.TextMarkerStyle?(lists.First().MarkerStyle) : null;
+            Docs.TextMarkerStyle? marker = lists.Any() ? new Docs.TextMarkerStyle?(lists.First().MarkerStyle) : null;
             foreach (var list in lists)
             {
                 if (marker != list.MarkerStyle) return null;

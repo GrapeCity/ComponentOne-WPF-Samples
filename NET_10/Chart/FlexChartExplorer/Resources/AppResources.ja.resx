@@ -218,8 +218,17 @@
   <data name="FinancialCharDesc" xml:space="preserve">
     <value>株価チャート</value>
   </data>
+  <data name="FunnelChartDesc" xml:space="preserve">
+    <value>Funnel chart demo: create and visualize stages in a linear process using a Funnel chart.</value>
+  </data>
   <data name="FinancialChartTitle" xml:space="preserve">
     <value>株価チャート</value>
+  </data>
+  <data name="FunnelChartTitle" xml:space="preserve">
+    <value>Funnel chart demo: create and visualize stages in a linear process using a Funnel chart.</value>
+  </data>
+  <data name="FunnelChartTag" xml:space="preserve">
+    <value>Funnel Chart</value>
   </data>
   <data name="FinancialTag" xml:space="preserve">
     <value>FlexChart コントロールを使用して株価チャートを作成する方法を示します。
@@ -436,12 +445,31 @@
   <data name="ZonesDesc" xml:space="preserve">
     <value>ゾーン</value>
   </data>
+  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="RangeZonesDesc" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="QuadrantsDesc" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
   <data name="ZonesTag" xml:space="preserve">
     <value>生徒の成績の散布図を作成し、ゾーンを使用して各成績範囲を強調しています。
     ゾーンは FlexChart の Rendering イベントで描画しています。静的な値が計算されてプロットされます。</value>
   </data>
+  <data name="RangeZonesTag" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="QuadrantsTag" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
   <data name="ZonesTitle" xml:space="preserve">
     <value>ゾーン</value>
+  </data>
+  <data name="RangeZonesTitle" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
+  </data>
+  <data name="QuadrantsTitle" type="System.Resources.ResXNullRef, System.Windows.Forms">
+    <value />
   </data>
   <data name="ZoomDesc" xml:space="preserve">
     <value>ズーム</value>

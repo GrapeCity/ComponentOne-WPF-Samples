@@ -1,15 +1,14 @@
-﻿using System;
-using System.IO;
+﻿using C1.Util.DX;
+using C1.WPF;
+using C1.WPF.Bitmap;
+using Microsoft.Win32;
+using System;
 using System.ComponentModel;
+using System.IO;
 using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using Microsoft.Win32;
-
-using C1.WPF;
-using C1.WPF.Bitmap;
-using C1.Util.DX;
 
 namespace BitmapSamples
 {
@@ -25,11 +24,12 @@ namespace BitmapSamples
         Rect _selection;
         Window _window;
         bool _initialized;
+        //calculator of the cumulative Scale Factor
+        float _scaleFactor = 1.0f;
 
         public Transform()
         {
             InitializeComponent();
-
             Loaded += Page_Loaded;
             Unloaded += Page_Unloaded;
         }
@@ -138,6 +138,7 @@ namespace BitmapSamples
                 _bitmap.Dispose();
                 _bitmap = _savedCopy.Transform();
                 UpdateImage();
+                _scaleFactor = 1.0f;
             }
         }
 
@@ -152,16 +153,47 @@ namespace BitmapSamples
 
         void ApplyTransform(BaseTransform t)
         {
-            var newBitmap = _savedCopy.Transform(t);
+            var newBitmap = _bitmap.Transform(t);
             _bitmap.Dispose();
             _bitmap = newBitmap;
             UpdateImage();
         }
-
         void Crop_Clicked(object sender, RoutedEventArgs e)
         {
             var cropRect = ((RectD)_selection).Round();
-            ApplyTransform(new Clipper(new ImageRect(cropRect)));
+            // Whole image is selected - cropping would have no effect.
+            //this means nothing is selected and we have to do nothing
+            // image stays emplaced 
+            if (cropRect.X == 0 && cropRect.Y == 0 &&
+                cropRect.Width == _bitmap.PixelWidth && cropRect.Height == _bitmap.PixelHeight) return;
+
+            // Convert the selection from the scaled image back to the
+            // original bitmap's coordinate system.
+            if (_scaleFactor != 1.0f)
+            {
+                cropRect = AdjustSelectionToScale(cropRect);
+            }
+
+            // Validate the final rectangle.
+            if (cropRect.Width <= 0 || cropRect.Height <= 0)
+            {
+                MessageBox.Show(
+                    "The selected area is too small. Please select a larger area and try again.",
+                    "Selection Too Small",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+                return;
+            }
+
+            var newBitmap = _savedCopy.Transform(new Clipper(new ImageRect(cropRect)));
+
+            _bitmap.Dispose();
+            _bitmap = newBitmap;
+
+            UpdateImage();
+
+            // The cropped image becomes the displayed image at its natural size.
+            _scaleFactor = 1.0f;
         }
 
         void RotateCCW_Clicked(object sender, RoutedEventArgs e)
@@ -186,19 +218,50 @@ namespace BitmapSamples
 
         void ScaleIn_Clicked(object sender, RoutedEventArgs e)
         {
-            int px = (int)(_bitmap.PixelWidth * 1.6f + 0.5f);
-            int py = (int)(_bitmap.PixelHeight * 1.6f + 0.5f);
-            ApplyTransform(new Scaler(px, py, InterpolationMode.HighQualityCubic));
+            if (_savedCopy == null) return;
+
+            var tempBitmap = _savedCopy.Transform();
+            int newWidth = (int)(tempBitmap.PixelWidth * _scaleFactor * 1.6f + 0.5f);
+            int newHeight = (int)(tempBitmap.PixelHeight * _scaleFactor * 1.6f + 0.5f);
+
+            if (newWidth * newHeight > 100000000)
+            {
+                tempBitmap.Dispose();
+                return;
+            }
+
+            var scaledBitmap = tempBitmap.Transform(new Scaler(newWidth, newHeight, InterpolationMode.HighQualityCubic));
+            tempBitmap.Dispose();
+
+            _bitmap.Dispose();
+            _bitmap = scaledBitmap;
+            UpdateImage();
+
+            _scaleFactor *= 1.6f;
         }
 
         void ScaleOut_Clicked(object sender, RoutedEventArgs e)
         {
-            int px = (int)(_bitmap.PixelWidth * 0.625f + 0.5f);
-            int py = (int)(_bitmap.PixelHeight * 0.625f + 0.5f);
-            if (px > 0 && py > 0)
+            if (_savedCopy == null) return;
+
+            var tempBitmap = _savedCopy.Transform();
+            int newWidth = (int)(tempBitmap.PixelWidth * _scaleFactor * 0.625f + 0.5f);
+            int newHeight = (int)(tempBitmap.PixelHeight * _scaleFactor * 0.625f + 0.5f);
+
+            if (newWidth <= 16 || newHeight <= 16)
             {
-                ApplyTransform(new Scaler(px, py, InterpolationMode.HighQualityCubic));
+                tempBitmap.Dispose();
+                return;
             }
+
+            var scaledBitmap = tempBitmap.Transform(new Scaler(newWidth, newHeight, InterpolationMode.HighQualityCubic));
+            tempBitmap.Dispose();
+
+            _bitmap.Dispose();
+            _bitmap = scaledBitmap;
+            UpdateImage();
+
+            _scaleFactor *= 0.625f;
         }
 
         protected override void OnMouseLeftButtonDown(MouseButtonEventArgs e)
@@ -252,9 +315,42 @@ namespace BitmapSamples
         void UpdateMask()
         {
             topMask.Height = _selection.Top;
-            bottomMask.Height = _bitmap.PixelHeight - _selection.Bottom;
+            bottomMask.Height = Math.Max(0, _bitmap.PixelHeight - _selection.Bottom);
             leftMask.Width = _selection.Left;
-            rightMask.Width = _bitmap.PixelWidth - _selection.Right;
+            rightMask.Width = Math.Max(0, _bitmap.PixelWidth - _selection.Right);
+        }
+
+        // this method is used to Adjust the Selection coordinates according to zoomed scale
+        RectL AdjustSelectionToScale(RectL userInput)
+        {
+            // Calculate the user  selection and adjust according to scale
+            int zoomedX = (int)(userInput.X / _scaleFactor);
+            int zoomedY = (int)(userInput.Y / _scaleFactor);
+            int zoomedCropWidth = (int)(userInput.Width / _scaleFactor);
+            int zoomedCropHeight = (int)(userInput.Height / _scaleFactor);
+
+
+            // adjusted rectangle with the new coordinates 
+            RectL clipRect = new RectD(
+                zoomedX,
+                zoomedY,
+                zoomedCropWidth,
+                zoomedCropHeight
+            ).Round();
+
+
+            // Ensure the calculated rectangle is within the bounds of the original bitmap
+            if (clipRect.Right > _savedCopy.PixelWidth)
+            {
+                clipRect.Width = _savedCopy.PixelWidth - clipRect.X;
+            }
+
+            if (clipRect.Bottom > _savedCopy.PixelHeight)
+            {
+                clipRect.Height = _savedCopy.PixelHeight - clipRect.Y;
+            }
+
+            return clipRect;
         }
     }
 }

@@ -97,9 +97,9 @@ namespace C1.WPF.FlexGridBook
         }
 
         // ** overrides
-        public override void Apply(Border bdr, SelectedState selState)
+        public override void Apply(Border bdr)
         {
-            base.Apply(bdr, selState);
+            base.Apply(bdr);
             ApplyBorder(bdr, _bdrLeft, new Thickness(_bdrThickness.Left, 0, 0, 0));
             ApplyBorder(bdr, _bdrTop, new Thickness(0, _bdrThickness.Top, 0, 0));
             ApplyBorder(bdr, _bdrRight, new Thickness(0, 0, _bdrThickness.Right, 0));

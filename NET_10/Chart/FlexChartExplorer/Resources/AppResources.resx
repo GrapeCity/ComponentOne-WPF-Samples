@@ -218,8 +218,17 @@
   <data name="FinancialCharDesc" xml:space="preserve">
     <value>Financial Chart</value>
   </data>
+  <data name="FunnelChartDesc" xml:space="preserve">
+    <value>Funnel Chart</value>
+  </data>
   <data name="FinancialChartTitle" xml:space="preserve">
     <value>Financial Chart</value>
+  </data>
+  <data name="FunnelChartTitle" xml:space="preserve">
+    <value>Funnel Chart</value>
+  </data>
+  <data name="FunnelChartTag" xml:space="preserve">
+    <value>Funnel chart demo: create and visualize stages in a linear process using a Funnel chart.</value>
   </data>
   <data name="FinancialTag" xml:space="preserve">
     <value>This view shows how to create financial charts with the FlexChart control.
@@ -435,12 +444,30 @@
   <data name="ZonesDesc" xml:space="preserve">
     <value>Zones</value>
   </data>
+  <data name="RangeZonesDesc" xml:space="preserve">
+    <value>Range Zones</value>
+  </data>
+  <data name="QuadrantsDesc" xml:space="preserve">
+    <value>Quadrants</value>
+  </data>
   <data name="ZonesTag" xml:space="preserve">
     <value>The view creates a scatter chart of student grades, highlighting each grade range using zones.
     The zones are drawn in rendering event of FlexChart. Statistic values are calculated and plotted.</value>
   </data>
+  <data name="RangeZonesTag" xml:space="preserve">
+    <value>The sample shows how to use RangeZone to highlight rectangular regions of plot.</value>
+  </data>
+  <data name="QuadrantsTag" xml:space="preserve">
+    <value>The sample shows how to create quadrants using RangeZone series.</value>
+  </data>
   <data name="ZonesTitle" xml:space="preserve">
     <value>Zones</value>
+  </data>
+  <data name="RangeZonesTitle" xml:space="preserve">
+    <value>Range Zones</value>
+  </data>
+  <data name="QuadrantsTitle" xml:space="preserve">
+    <value>Quadrants</value>
   </data>
   <data name="ZoomDesc" xml:space="preserve">
     <value>Zoom</value>

@@ -19,19 +19,19 @@
             <StackPanel Orientation="Horizontal">
                 <TextBlock Margin="5 0" VerticalAlignment="Center" Text="{x:Static res:Resources.TabStripPlacementLabel}" />
                 <c1:C1ComboBox Height="30" Name="tabStripPlacement" Placeholder="Position" SelectedValueChanged="tabStripPlacement_SelectedValueChanged">
-                    <c1:C1ComboBoxItem Content="Top" IsSelected="True" />
-                    <c1:C1ComboBoxItem Content="Bottom" />
-                    <c1:C1ComboBoxItem Content="Left" />
-                    <c1:C1ComboBoxItem Content="Right" />
+                    <c1:ComboBoxItem Content="Top" IsSelected="True" />
+                    <c1:ComboBoxItem Content="Bottom" />
+                    <c1:ComboBoxItem Content="Left" />
+                    <c1:ComboBoxItem Content="Right" />
                 </c1:C1ComboBox>
             </StackPanel>
             <StackPanel Orientation="Horizontal">
                 <TextBlock Margin="5 0" VerticalAlignment="Center" Text="{x:Static res:Resources.IndicatorPlacementLabel}" />
                 <c1:C1ComboBox Height="30" Name="indicatorPlacement" Placeholder="Indicator Placement" SelectedValueChanged="indicatorPlacement_SelectedValueChanged">
-                    <c1:C1ComboBoxItem Content="Top"/>
-                    <c1:C1ComboBoxItem Content="Bottom" IsSelected="True" />
-                    <c1:C1ComboBoxItem Content="Left" IsEnabled="False"/>
-                    <c1:C1ComboBoxItem Content="Right" IsEnabled="False" />
+                    <c1:ComboBoxItem Content="Top"/>
+                    <c1:ComboBoxItem Content="Bottom" IsSelected="True" />
+                    <c1:ComboBoxItem Content="Left" IsEnabled="False"/>
+                    <c1:ComboBoxItem Content="Right" IsEnabled="False" />
                 </c1:C1ComboBox>
             </StackPanel>
             <StackPanel Orientation="Horizontal">
@@ -41,9 +41,9 @@
             <StackPanel Orientation="Horizontal">
                 <TextBlock Margin="5 0" VerticalAlignment="Center" Text="{x:Static res:Resources.IndicatorVisibleLabel}" />
                 <c1:C1ComboBox Height="30" Name="indicatorVisible" Placeholder="Indicator Visible" SelectedItemChanged="indicatorVisible_SelectedItemChanged" >
-                    <c1:C1ComboBoxItem Content="Visible" IsSelected="True"/>
-                    <c1:C1ComboBoxItem Content="Collapsed"  />
-                    <c1:C1ComboBoxItem Content="Hidden"  />
+                    <c1:ComboBoxItem Content="Visible" IsSelected="True"/>
+                    <c1:ComboBoxItem Content="Collapsed"  />
+                    <c1:ComboBoxItem Content="Hidden"  />
                 </c1:C1ComboBox>
             </StackPanel>
         </WrapPanel>

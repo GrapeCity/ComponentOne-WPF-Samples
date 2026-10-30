@@ -19,7 +19,7 @@ namespace FinancialChartExplorer.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "18.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class AppResources {
@@ -169,7 +169,7 @@ namespace FinancialChartExplorer.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Fibonacci Tool.
+        ///   Looks up a localized string similar to Fibonacci Tools.
         /// </summary>
         public static string FibonacciTool {
             get {
@@ -178,7 +178,7 @@ namespace FinancialChartExplorer.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Fibonacci tool is used for trend analysis in financial charts. With the help of range selector, you can choose data range for calculation..
+        ///   Looks up a localized string similar to Fibonacci tools are used for trend analysis in financial charts. With the help of range selector, you can choose data range for calculation..
         /// </summary>
         public static string FibonacciToolTag {
             get {
@@ -396,7 +396,7 @@ namespace FinancialChartExplorer.Resources {
         /// <summary>
         ///   Looks up a localized string similar to FinancialChartExplorer.
         /// </summary>
-        internal static string Title {
+        public static string Title {
             get {
                 return ResourceManager.GetString("Title", resourceCulture);
             }

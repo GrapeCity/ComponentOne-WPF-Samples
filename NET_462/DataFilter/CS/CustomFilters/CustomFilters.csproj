@@ -16,28 +16,28 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="C1.DataCollection.BindingList">
-      <Version>10.0.20261.*</Version>
+      <Version>10.0.20262.*</Version>
     </PackageReference>
     <PackageReference Include="C1.WPF.DataCollection">
-      <Version>10.0.20261.*</Version>
+      <Version>10.0.20262.*</Version>
     </PackageReference>
     <PackageReference Include="C1.Xaml.WPF">
-      <Version>4.6.20261.19</Version>
+      <Version>4.6.20262.9</Version>
     </PackageReference>
     <PackageReference Include="C1.Xaml.WPF.DataFilter">
-      <Version>4.6.20261.19</Version>
+      <Version>4.6.20262.9</Version>
     </PackageReference>
     <PackageReference Include="C1.Xaml.WPF.DateTimeEditors">
-      <Version>4.6.20261.19</Version>
+      <Version>4.6.20262.9</Version>
     </PackageReference>
     <PackageReference Include="C1.Xaml.WPF.Extended">
-      <Version>4.6.20261.19</Version>
+      <Version>4.6.20262.9</Version>
     </PackageReference>
     <PackageReference Include="C1.Xaml.WPF.Input">
-      <Version>4.6.20261.19</Version>
+      <Version>4.6.20262.9</Version>
     </PackageReference>
     <PackageReference Include="C1.Xaml.WPF.Maps">
-      <Version>4.6.20261.19</Version>
+      <Version>4.6.20262.9</Version>
     </PackageReference>
     <PackageReference Include="Microsoft.CSharp" Version="4.7.0" />
     <PackageReference Include="System.ComponentModel.Annotations" Version="5.0.0" />

@@ -2,9 +2,12 @@
 using FlexGridExplorer.Resources;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.IO;
-using System.Runtime.Serialization;
 using System.Runtime.Serialization.Json;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using System.Threading.Tasks;
 using System.Windows.Controls;
 
 namespace FlexGridExplorer
@@ -59,20 +62,12 @@ namespace FlexGridExplorer
                 var colInfo = new ColumnInfo { Name = col.ColumnName, IsVisible = col.IsVisible };
                 columns.Add(colInfo);
             }
-            var serializer = new DataContractJsonSerializer(typeof(ColumnInfo[]));
-            var stream = new MemoryStream();
-            serializer.WriteObject(stream, columns.ToArray());
-            stream.Flush();
-            stream.Seek(0, SeekOrigin.Begin);
-            var serializedColumns = new StreamReader(stream).ReadToEnd();
-            return serializedColumns;
+            return SerializeLayout(columns.ToArray());
         }
 
         private void DeserializeLayout(FlexGrid grid, string layout)
         {
-            var serializer = new DataContractJsonSerializer(typeof(ColumnInfo[]));
-            var stream = new MemoryStream(System.Text.UTF8Encoding.UTF8.GetBytes(layout));
-            var columns = serializer.ReadObject(stream) as ColumnInfo[];
+            var columns = DeserializeLayout(layout);
             for (int i = 0; i < columns.Length; i++)
             {
                 var colInfo = columns[i];
@@ -85,14 +80,30 @@ namespace FlexGridExplorer
                 }
             }
         }
+        public static string SerializeLayout(ColumnInfo[] columns)
+        {
+            return JsonSerializer.Serialize(columns, ColumnInfoContext.Default.ColumnInfoArray);
+        }
+
+        public static ColumnInfo[] DeserializeLayout(string layout)
+        {
+            return JsonSerializer.Deserialize(layout, ColumnInfoContext.Default.ColumnInfoArray);
+        }
     }
 
-    [DataContract]
+    [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicProperties | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)]
     public class ColumnInfo
     {
-        [DataMember(Name = "name")]
+        [JsonPropertyName("items")]
         public string Name { get; set; }
-        [DataMember(Name = "isVisible")]
+
+        [JsonPropertyName("isVisible")]
         public bool IsVisible { get; set; }
+    }
+
+    [JsonSerializable(typeof(ColumnInfo))]
+    [JsonSerializable(typeof(ColumnInfo[]))]
+    public partial class ColumnInfoContext : JsonSerializerContext
+    {
     }
 }

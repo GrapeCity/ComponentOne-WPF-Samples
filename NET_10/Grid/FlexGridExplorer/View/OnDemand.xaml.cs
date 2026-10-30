@@ -1,5 +1,4 @@
-﻿using C1.WPF.Grid;
-using FlexGridExplorer.Resources;
+﻿using FlexGridExplorer.Resources;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
@@ -8,7 +7,7 @@ namespace FlexGridExplorer
 {
     public partial class OnDemand : UserControl
     {
-        YouTubeCollectionView _dataCollection;
+        YouTubeDataCollection _dataCollection;
 
         public OnDemand()
         {
@@ -17,7 +16,7 @@ namespace FlexGridExplorer
             //search.Watermark = AppResources.SearchPlaceholderText;
             emptyListLabel.Text = AppResources.EmptyListText;
 
-            _dataCollection = new YouTubeCollectionView() { PageSize = 50 };
+            _dataCollection = new YouTubeDataCollection() { PageSize = 50 };
             grid.ItemsSource = _dataCollection;
             search.Text = ".Net10";
             var task = PerformSearch();

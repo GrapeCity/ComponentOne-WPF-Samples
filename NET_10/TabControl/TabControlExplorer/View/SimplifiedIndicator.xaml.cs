@@ -29,18 +29,18 @@ namespace TabControlExplorer
                     Dock val = (Dock)Enum.Parse(typeof(Dock), e.NewValue as string);
                     if (val == Dock.Left || val == Dock.Right)
                     {
-                        (indicatorPlacement.Items[0] as C1ComboBoxItem).IsEnabled = false;
-                        (indicatorPlacement.Items[1] as C1ComboBoxItem).IsEnabled = false;
-                        (indicatorPlacement.Items[2] as C1ComboBoxItem).IsEnabled = true;
-                        (indicatorPlacement.Items[3] as C1ComboBoxItem).IsEnabled = true;
+                        (indicatorPlacement.Items[0] as C1.WPF.Input.ComboBoxItem).IsEnabled = false;
+                        (indicatorPlacement.Items[1] as C1.WPF.Input.ComboBoxItem).IsEnabled = false;
+                        (indicatorPlacement.Items[2] as C1.WPF.Input.ComboBoxItem).IsEnabled = true;
+                        (indicatorPlacement.Items[3] as C1.WPF.Input.ComboBoxItem).IsEnabled = true;
                         indicatorPlacement.SelectedIndex = 3;
                     }
                     else
                     {
-                        (indicatorPlacement.Items[0] as C1ComboBoxItem).IsEnabled = true;
-                        (indicatorPlacement.Items[1] as C1ComboBoxItem).IsEnabled = true;
-                        (indicatorPlacement.Items[2] as C1ComboBoxItem).IsEnabled = false;
-                        (indicatorPlacement.Items[3] as C1ComboBoxItem).IsEnabled = false;
+                        (indicatorPlacement.Items[0] as C1.WPF.Input.ComboBoxItem).IsEnabled = true;
+                        (indicatorPlacement.Items[1] as C1.WPF.Input.ComboBoxItem).IsEnabled = true;
+                        (indicatorPlacement.Items[2] as C1.WPF.Input.ComboBoxItem).IsEnabled = false;
+                        (indicatorPlacement.Items[3] as C1.WPF.Input.ComboBoxItem).IsEnabled = false;
                         indicatorPlacement.SelectedIndex = 1;
                     }
                     c1Tab.TabStripPlacement = val;
@@ -81,7 +81,9 @@ namespace TabControlExplorer
             {
                 try
                 {
-                    c1Tab.IndicatorVisibility = (Visibility)Enum.Parse(typeof(Visibility), (e.NewValue as C1ComboBoxItem).Content as string);
+                    if (e.NewValue == null) return;
+
+                    c1Tab.IndicatorVisibility = (Visibility)Enum.Parse(typeof(Visibility), (e.NewValue as C1.WPF.Input.ComboBoxItem).Content as string);
                 }
                 catch { }
             }

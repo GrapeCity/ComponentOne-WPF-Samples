@@ -128,15 +128,15 @@ namespace ChartSamples
     }
   }
 
-  public delegate double zfunc(double x, double y);
+  public delegate double ZFunc(double x, double y);
 
   public class Func3D : INotifyPropertyChanged
   {
     private double _xmin, _xmax, _ymin, _ymax;
-    private zfunc _zfunc;
+    private ZFunc _zfunc;
     private string _label;
 
-    public Func3D(double xmin, double ymin, double xmax, double ymax, string label, zfunc zfunc)
+    public Func3D(double xmin, double ymin, double xmax, double ymax, string label, ZFunc zfunc)
     {
       _xmin = xmin; _ymin = ymin; _xmax = xmax; _ymax = ymax; _label = label;
       _zfunc = zfunc;

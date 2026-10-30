@@ -21,7 +21,7 @@ namespace TabControlExplorer
             try
             {
                 if (e.NewValue == null) return;
-                C1TabItemShape val = (C1TabItemShape)Enum.Parse(typeof(C1TabItemShape), (e.NewValue as C1ComboBoxItem).Content as string);
+                C1TabItemShape val = (C1TabItemShape)Enum.Parse(typeof(C1TabItemShape), (e.NewValue as C1.WPF.Input.ComboBoxItem).Content as string);
                 if (c1Tab != null)
                 {
                     foreach (C1TabItem item in c1Tab.Items)

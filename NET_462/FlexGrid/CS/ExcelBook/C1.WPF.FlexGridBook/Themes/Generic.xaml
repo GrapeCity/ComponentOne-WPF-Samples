@@ -66,6 +66,7 @@
     <Setter Property="GroupRowBackground" Value="{StaticResource _GroupRowBackground}"/>
     <Setter Property="CursorBackground" Value="{StaticResource _CursorBackground}"/>
     <Setter Property="SelectionBackground" Value="{StaticResource _SelectionBackground}"/>
+    <Setter Property="MouseOverBrush" Value="White"/>
     <Setter Property="RowHeaderBackground" Value="{StaticResource _RowHeaderBackground}"/>
     <Setter Property="ColumnHeaderBackground" Value="{StaticResource _ColumnHeaderBackground}"/>
     <Setter Property="TopLeftCellBackground" Value="{StaticResource _TopLeftCellBackground}"/>

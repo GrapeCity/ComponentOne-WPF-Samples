@@ -20,24 +20,24 @@
         <StackPanel Grid.Row="0" Orientation="Horizontal">
             <TextBlock Margin="0 0 5 0" VerticalAlignment="Center" Text="{x:Static res:Resources.TabShapeLabel}" />
             <c1:C1ComboBox Height="30" Name="tabShape" Placeholder="Position" SelectedItemChanged="tabShape_SelectedItemChanged">
-                <c1:C1ComboBoxItem Content="Rectangle" IsSelected="True" />
-                <c1:C1ComboBoxItem Content="Rounded" />
-                <c1:C1ComboBoxItem Content="Sloped" />
-                <c1:C1ComboBoxItem Content="Ribbon" />
+                <c1:ComboBoxItem Content="Rectangle" IsSelected="True" />
+                <c1:ComboBoxItem Content="Rounded" />
+                <c1:ComboBoxItem Content="Sloped" />
+                <c1:ComboBoxItem Content="Ribbon" />
             </c1:C1ComboBox>
             <TextBlock Margin="5 0" VerticalAlignment="Center" Text="{x:Static res:Resources.TabItemRotationLabel}" />
             <c1:C1ComboBox Height="30" Name="tabItemRotation" Placeholder="Item rotation" SelectedValueChanged="tabItemRotation_SelectedValueChanged">
-                <c1:C1ComboBoxItem Content="0" IsSelected="True" />
-                <c1:C1ComboBoxItem Content="90" />
-                <c1:C1ComboBoxItem Content="180" />
-                <c1:C1ComboBoxItem Content="270" />
+                <c1:ComboBoxItem Content="0" IsSelected="True" />
+                <c1:ComboBoxItem Content="90" />
+                <c1:ComboBoxItem Content="180" />
+                <c1:ComboBoxItem Content="270" />
             </c1:C1ComboBox>
             <TextBlock Margin="5 0" VerticalAlignment="Center" Text="{x:Static res:Resources.TabStripPlacementLabel}" />
             <c1:C1ComboBox Height="30" Name="tabStripPlacement" Placeholder="Position" SelectedValueChanged="tabStripPlacement_SelectedValueChanged">
-                <c1:C1ComboBoxItem Content="Top" IsSelected="True" />
-                <c1:C1ComboBoxItem Content="Bottom" />
-                <c1:C1ComboBoxItem Content="Left" />
-                <c1:C1ComboBoxItem Content="Right" />
+                <c1:ComboBoxItem Content="Top" IsSelected="True" />
+                <c1:ComboBoxItem Content="Bottom" />
+                <c1:ComboBoxItem Content="Left" />
+                <c1:ComboBoxItem Content="Right" />
             </c1:C1ComboBox>
         </StackPanel>
 

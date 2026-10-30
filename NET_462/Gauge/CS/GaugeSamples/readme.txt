@@ -5,11 +5,11 @@ Shows samples of the gauge control.
 Shows the following samples
 	- C1Knob
 	- C1RegionKnob
-	- C1LinearGuage
-	- C1RulerGuage
-	- C1RadialGuage
-	- C1SpeedometerGuage
-	- C1VolumeGuage
+	- C1LinearGauge
+	- C1RulerGauge
+	- C1RadialGauge
+	- C1SpeedometerGauge
+	- C1VolumeGauge
 	- Clock
 	- Automobile
 	- Rule

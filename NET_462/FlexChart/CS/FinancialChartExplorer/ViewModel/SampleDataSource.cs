@@ -68,9 +68,9 @@ namespace FinancialChartExplorer
              "Event annotations are used to mark important events that can be attached to a specific data point on the FinancialChart. Hovering over the event annotation will reveal the full details of the event.",
              new EventAnnotations()
              ));
-            analyticsGroup.Samples.Add(new Sample("Fibonacci Tool",
-              "Fibonacci tool is used for trend analysis in financial charts. With the help of range selector, you can choose data range for calculation.",
-              new FibonacciTool()
+            analyticsGroup.Samples.Add(new Sample("Fibonacci Tools",
+              "Fibonacci tools are used for trend analysis in financial charts. With the help of range selector, you can choose data range for calculation.",
+              new FibonacciTools()
               ));
             Groups.Add(analyticsGroup);
         }

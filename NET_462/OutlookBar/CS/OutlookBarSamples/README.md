@@ -3,4 +3,4 @@
 ____
 #### Shows the OutlookBar control.
 ____
-This demo mimics the bar in Microsoft Outlook itself, complete with large and small icons for the each category.  The bar can be collapsed both by clicking a button and dragging the splitter.
+This demo mimics the bar in Microsoft Outlook itself, complete with large and small icons each category.  The bar can be collapsed both by clicking a button and dragging the splitter.

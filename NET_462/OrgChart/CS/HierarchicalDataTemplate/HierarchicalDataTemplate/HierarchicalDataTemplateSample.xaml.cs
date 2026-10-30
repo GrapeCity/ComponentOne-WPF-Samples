@@ -98,7 +98,7 @@ namespace HierarchicalDataTemplateWPF
         public string Name { get; set; }
     }
 
-    public class foo : HeaderedItemsControl
+    public class Foo : HeaderedItemsControl
     {
         protected override void OnItemsSourceChanged(System.Collections.IEnumerable oldValue, System.Collections.IEnumerable newValue)
         {

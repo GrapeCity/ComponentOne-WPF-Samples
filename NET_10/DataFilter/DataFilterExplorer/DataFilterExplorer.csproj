@@ -27,29 +27,29 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="C1.DataCollection.BindingList">
-      <Version>10.0.20261.8</Version>
+      <Version>10.0.20262.6</Version>
     </PackageReference>
     <PackageReference Include="C1.WPF.DataCollection">
-      <Version>10.0.20261.8</Version>
+      <Version>10.0.20262.6</Version>
     </PackageReference>
-    <PackageReference Include="C1.DataCollection.EntityFrameworkCore" Version="10.0.20261.8" />
+    <PackageReference Include="C1.DataCollection.EntityFrameworkCore" Version="10.0.20262.6" />
     <PackageReference Include="C1.WPF.DataFilter">
-      <Version>10.0.20261.125</Version>
+      <Version>10.0.20262.61</Version>
     </PackageReference>
     <PackageReference Include="C1.WPF.Grid">
-      <Version>10.0.20261.125</Version>
+      <Version>10.0.20262.61</Version>
     </PackageReference>
     <PackageReference Include="C1.WPF.ListView">
-      <Version>10.0.20261.125</Version>
+      <Version>10.0.20262.61</Version>
     </PackageReference>
     <PackageReference Include="C1.WPF.Maps">
-      <Version>10.0.20261.125</Version>
+      <Version>10.0.20262.61</Version>
     </PackageReference>
     <PackageReference Include="C1.WPF.Ribbon">
-      <Version>10.0.20261.125</Version>
+      <Version>10.0.20262.61</Version>
     </PackageReference>
     <PackageReference Include="C1.WPF.TabControl">
-      <Version>10.0.20261.125</Version>
+      <Version>10.0.20262.61</Version>
     </PackageReference>
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.8" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.8" />

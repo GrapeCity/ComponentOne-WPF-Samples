@@ -3,6 +3,6 @@
 ____
 #### Shows a custom calculated column in C1OlapGrid
 ____
-This project shows sales by country and category. It also
-shows a couple calculated columns that show the difference
-in product sales a custom total calculation.
+This project displays sales by country and category, 
+incorporating custom calculated columns to measure product 
+sales variance and total calculations.

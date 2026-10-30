@@ -330,10 +330,7 @@ namespace FlexChartShowcase
 
             //Show Annotation Editor
             if (this.HitTest(e.GetPosition(FlexChart)) == this.SelectedAnnotation && SelectedAnnotation.IsEditable())
-            {
-                var mainWindow = ((System.Windows.Window)(((System.Windows.FrameworkElement)FlexChart.Parent).Parent));
                 ShowContentEditor(this.SelectedAnnotation, e.GetPosition(Application.Current.MainWindow));
-            }
             else
                 HideContentEditor();
         }

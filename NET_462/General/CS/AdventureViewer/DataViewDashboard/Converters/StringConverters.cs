@@ -14,16 +14,13 @@ namespace DataViewDashboard.Converters
             if (value != null)
             {
                 DateTime date = (DateTime)value;
-                if (date != null)
+                if (parameter.ToString().Equals("d"))
                 {
-                    if (parameter.ToString().Equals("d"))
-                    {
-                        return date.ToShortDateString();
-                    }
-                    else
-                    {
-                        return date.ToLongDateString();
-                    }
+                    return date.ToShortDateString();
+                }
+                else
+                {
+                    return date.ToLongDateString();
                 }
             }
             return value;

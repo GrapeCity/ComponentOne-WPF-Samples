@@ -17,7 +17,6 @@ namespace FlexGridExplorer
     {
         public MainWindow()
         {
-            this.Language = XmlLanguage.GetLanguage(CultureInfo.CurrentCulture.IetfLanguageTag);
             InitializeComponent();
             this.Title = AppResources.Title;
         }

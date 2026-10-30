@@ -1,4 +1,5 @@
 ﻿using FlexChartExplorer.Resources;
+using FlexChartExplorer.View;
 using System;
 using System.Collections.ObjectModel;
 
@@ -128,6 +129,15 @@ namespace FlexChartExplorer
             _allItems.Add(new SampleItem(AppResources.AxisBreakTitle,
                 AppResources.AxisBreakDesc,
                 new AxisBreak()));
+            _allItems.Add(new SampleItem(AppResources.FunnelChartTitle,
+                AppResources.FunnelChartDesc,
+                new Funnel()));
+            _allItems.Add(new SampleItem(AppResources.RangeZonesTitle,
+                AppResources.RangeZonesDesc,
+                new RangeZones()));
+            _allItems.Add(new SampleItem(AppResources.QuadrantsTitle,
+                AppResources.QuadrantsDesc,
+                new Quadrants()));
         }
 
         public ObservableCollection<SampleItem> AllItems

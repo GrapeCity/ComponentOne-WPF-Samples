@@ -11,4 +11,4 @@ The following features are included in these demos:
 * Radio button of the acroform
 * Combo box of the acroform
 * List box of the acroform
-* Puch button of the acroform
+* Push button of the acroform

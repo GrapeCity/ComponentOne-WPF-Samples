@@ -59,5 +59,10 @@ namespace FlexGridExplorer
                 deferral.Complete();
             }
         }
+
+        private void C1Button_Click(object sender, System.Windows.RoutedEventArgs e)
+        {
+            _data.Insert(0, new Customer());
+        }
     }
 }

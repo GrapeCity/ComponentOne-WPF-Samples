@@ -2,4 +2,4 @@
 ------------------------------------------------------------------------------
 Implement gesture chart.
 
-The sample shows how to implement zooming and pannning features.
+The sample shows how to implement zooming and panning features.

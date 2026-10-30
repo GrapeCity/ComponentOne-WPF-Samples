@@ -32,12 +32,12 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="C1.WPF.ListView">
-      <Version>10.0.20261.125</Version>
+      <Version>10.0.20262.61</Version>
     </PackageReference>
     <PackageReference Include="C1.WPF.Pivot">
-      <Version>10.0.20261.125</Version>
+      <Version>10.0.20262.61</Version>
     </PackageReference>
-    <PackageReference Include="C1.Zip" Version="10.0.20261.13" />
+    <PackageReference Include="C1.Zip" Version="10.0.20262.20" />
     <PackageReference Include="System.Data.SqlClient" Version="4.8.6" />
   </ItemGroup>
   <ItemGroup>

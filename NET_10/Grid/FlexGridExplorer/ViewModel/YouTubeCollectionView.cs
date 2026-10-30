@@ -3,21 +3,22 @@ using FlexGridExplorer.Resources;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.Diagnostics.CodeAnalysis;
 using System.Net.Http;
-using System.Runtime.Serialization;
-using System.Runtime.Serialization.Json;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using System.Threading;
 using System.Threading.Tasks;
 
 namespace FlexGridExplorer
 {
-    public class YouTubeCollectionView : C1CursorDataCollection<YouTubeVideo>
+    public class YouTubeDataCollection : C1CursorDataCollection<YouTubeVideo>
     {
         private string _q;
         private string _orderBy = "relevance";
         private SemaphoreSlim _searchSemaphore = new SemaphoreSlim(1);
 
-        public YouTubeCollectionView()
+        public YouTubeDataCollection()
         {
             PageSize = 20;
         }
@@ -78,8 +79,8 @@ namespace FlexGridExplorer
             if (response.IsSuccessStatusCode)
             {
                 var videos = new List<YouTubeVideo>();
-                var serializer = new DataContractJsonSerializer(typeof(YouTubeSearchResult));
-                var result = serializer.ReadObject(await response.Content.ReadAsStreamAsync()) as YouTubeSearchResult;
+                var text = await response.Content.ReadAsStringAsync();
+                var result = JsonSerializer.Deserialize(text, YouTubeSearchResultContext.Default.YouTubeSearchResult);
                 foreach (var item in result.Items)
                 {
                     var video = new YouTubeVideo()
@@ -102,63 +103,80 @@ namespace FlexGridExplorer
         }
     }
 
-    [DataContract]
+    [JsonSerializable(typeof(YouTubeSearchResult))]
+    [JsonSerializable(typeof(YouTubeSearchItemResult))]
+    [JsonSerializable(typeof(YouTubeVideoId))]
+    [JsonSerializable(typeof(YouTubeSnippet))]
+    [JsonSerializable(typeof(YouTubeThumbnails))]
+    [JsonSerializable(typeof(YouTubeThumbnail))]
+    [JsonSerializable(typeof(YouTubeVideo))]
+    public partial class YouTubeSearchResultContext : JsonSerializerContext
+    {
+    }
+
+    [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicProperties | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)]
     public class YouTubeSearchResult
     {
-        [DataMember(Name = "nextPageToken")]
+        [JsonPropertyName("nextPageToken")]
         public string NextPageToken { get; set; }
-        [DataMember(Name = "items")]
+        [JsonPropertyName("items")]
         public YouTubeSearchItemResult[] Items { get; set; }
     }
 
-    [DataContract]
+    [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicProperties | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)]
     public class YouTubeSearchItemResult
     {
-        [DataMember(Name = "id")]
+        [JsonPropertyName("id")]
         public YouTubeVideoId Id { get; set; }
-        [DataMember(Name = "snippet")]
+
+        [JsonPropertyName("snippet")]
         public YouTubeSnippet Snippet { get; set; }
     }
 
-    [DataContract]
+    [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicProperties | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)]
     public class YouTubeVideoId
     {
-        [DataMember(Name = "videoId")]
+        [JsonPropertyName("videoId")]
         public string VideoId { get; set; }
     }
 
-    [DataContract]
+    [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicProperties | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)]
     public class YouTubeSnippet
     {
-        [DataMember(Name = "title")]
+        [JsonPropertyName("title")]
         public string Title { get; set; }
-        [DataMember(Name = "description")]
+
+        [JsonPropertyName("description")]
         public string Description { get; set; }
-        [DataMember(Name = "thumbnails")]
+
+        [JsonPropertyName("thumbnails")]
         public YouTubeThumbnails Thumbnails { get; set; }
-        [DataMember(Name = "channelTitle")]
+
+        [JsonPropertyName("channelTitle")]
         public string ChannelTitle { get; set; }
     }
 
-    [DataContract]
+    [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicProperties | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)]
     public class YouTubeThumbnails
     {
-        [DataMember(Name = "default")]
+        [JsonPropertyName("default")]
         public YouTubeThumbnail Default { get; set; }
-        [DataMember(Name = "medium")]
+
+        [JsonPropertyName("medium")]
         public YouTubeThumbnail Medium { get; set; }
-        [DataMember(Name = "high")]
+
+        [JsonPropertyName("high")]
         public YouTubeThumbnail High { get; set; }
     }
 
-    [DataContract]
+    [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicProperties | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)]
     public class YouTubeThumbnail
     {
-        [DataMember(Name = "url")]
+        [JsonPropertyName("url")]
         public string Url { get; set; }
     }
 
-    [DataContract]
+    [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicProperties | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)]
     public class YouTubeVideo
     {
         [Display(Name = nameof(AppResources.TitleLabel), ResourceType = typeof(AppResources))]

@@ -75,7 +75,7 @@ namespace FlexSheetSample
         void colorSelector_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             var selector = sender as ColorSelector;
-            if (selector != null && selector.CustomColor != null)
+            if (selector != null)
             {
                 btnTransparent.IsEnabled = true;
                 btnTransparent.IsChecked = false;

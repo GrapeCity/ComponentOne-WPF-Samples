@@ -154,10 +154,10 @@
     <value>Event annotations are used to mark important events that can be attached to a specific data point on the FinancialChart. Hovering over the event annotation will reveal the full details of the event.</value>
   </data>
   <data name="FibonacciTool" xml:space="preserve">
-    <value>Fibonacci Tool</value>
+    <value>Fibonacci Tools</value>
   </data>
   <data name="FibonacciToolTag" xml:space="preserve">
-    <value>Fibonacci tool is used for trend analysis in financial charts. With the help of range selector, you can choose data range for calculation.</value>
+    <value>Fibonacci tools are used for trend analysis in financial charts. With the help of range selector, you can choose data range for calculation.</value>
   </data>
   <data name="FinancialChartDescription" xml:space="preserve">
     <value>A showcase for the new WPF FinancialChart.</value>

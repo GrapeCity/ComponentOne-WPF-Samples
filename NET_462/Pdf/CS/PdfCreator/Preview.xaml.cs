@@ -17,7 +17,7 @@ namespace PdfCreator
     using C1.WPF.Pdf;
     using C1.WPF.Document;
 
-    public partial class Preview : Window
+    public partial class Preview : Window, IDisposable
     {
         C1PdfDocumentSource pdfDocSource = new C1PdfDocumentSource();
 
@@ -62,6 +62,28 @@ namespace PdfCreator
             pdfDocSource.LoadFromStream(PdfUtils.SaveToStream(this.PdfDocument));
             base.Title = string.Format("PDF Viewer | {0}", this.PdfDocument.DocumentInfo.Title);
             base.Show();
+        }
+
+        private bool IsDisposed { get; set; }
+
+        /// <inheritdoc/>
+        protected virtual void Dispose(bool disposing)
+        {
+            if (!IsDisposed)
+            {
+                if (disposing)
+                {
+                    pdfDocSource?.Dispose();
+                }
+                IsDisposed = true;
+            }
+        }
+
+        /// <inheritdoc/>
+        public void Dispose()
+        {
+            Dispose(disposing: true);
+            GC.SuppressFinalize(this);
         }
     }
 }

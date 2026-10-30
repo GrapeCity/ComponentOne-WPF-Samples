@@ -19,7 +19,7 @@
             <Label x:Name="lblMode" VerticalAlignment="Center"/>
             <c1:C1ComboBox x:Name="showItemsPicker" HorizontalAlignment="Stretch"/>
         </StackPanel>
-        <c1:FlexGrid x:Name="grid" Grid.Row="2" AutoGenerateColumns="False" HeadersVisibility="All" SelectionMode="Row" ScrollMode="Dimension">
+        <c1:FlexGrid x:Name="grid" Grid.Row="2" AutoGenerateColumns="False" HeadersVisibility="All" SelectionMode="Row" ScrollMode="Dimension" AlternatingRowBackground="#FFE2EFDB" AlternatingRowHeaderBackground="#FFE2EFDB" GridLinesVisibility="None" RowHeaderGridLinesVisibility="None" AlternatingStrategy="DataIndex">
             <c1:FlexGrid.Columns>
                 <c1:GridColumn Binding="Id" Width="Auto"/>
                 <c1:GridColumn Binding="FirstName" Width="*"/>
@@ -52,5 +52,6 @@
                 </c1:FlexGridDetailProvider>
             </i:Interaction.Behaviors>
         </c1:FlexGrid>
+        <c1:C1Button Content="Add item" Grid.Row="2" HorizontalAlignment="Right" VerticalAlignment="Top" Click="C1Button_Click" />
     </Grid>
 </UserControl>

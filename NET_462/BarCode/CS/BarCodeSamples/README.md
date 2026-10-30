@@ -3,4 +3,4 @@
 ____
 #### Demonstrates how to use the C1BarCode to display some common barcodes.
 ____
-Shows how to use C1BarCode to display some common barcodes.
+Provides sample code and setup patterns.

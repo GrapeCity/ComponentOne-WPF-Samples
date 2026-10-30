@@ -5,5 +5,5 @@ ____
 ____
 Shows the following samples
 
-* See it in action
+* Overview
 * Visual Studio

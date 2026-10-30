@@ -124,9 +124,4 @@
   <ItemGroup>
     <EmbeddedResource Include=".sa3licx" />
   </ItemGroup>
-  <ItemGroup>
-    <PackageReference Include="C1.LiveLinq.4.6.2">
-      <Version>4.6.20261.19</Version>
-    </PackageReference>
-  </ItemGroup>
 </Project>

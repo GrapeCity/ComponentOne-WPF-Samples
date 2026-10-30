@@ -36,5 +36,10 @@ namespace C1TreeViewDragDropSample2010
         {
             return this.MemberwiseClone() as Employee;
         }
+
+        public override int GetHashCode()
+        {
+            return base.GetHashCode();
+        }
     }
 }
